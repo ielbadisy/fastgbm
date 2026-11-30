@@ -5,4 +5,4 @@
 ^paper$
 ^cran-comments\.md$
 ^fastgbm\.Rcheck$
-^\.claude$
+^\.[^/]*$
