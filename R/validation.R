@@ -132,7 +132,7 @@ fastgbm_survival_survprob <- function(baseline, lp, times, objective = "cox", si
     if (is.null(baseline) || !length(baseline$times)) {
       return(matrix(1, nrow = length(lp), ncol = length(times)))
     }
-    haz <- approx(baseline$times, baseline$cumhaz, xout = times, method = "constant", rule = 2, f = 0)$y
+    haz <- c(0, baseline$cumhaz)[findInterval(times, baseline$times) + 1L] # 0 before the first event
     out <- outer(exp(pmin(lp, 35)), haz, function(rr, hh) exp(-hh * rr))
     return(out)
   }

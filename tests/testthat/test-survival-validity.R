@@ -67,3 +67,16 @@ test_that("fastgbm Cox risk score is directionally concordant with coxph on a pr
   expect_gt(fastgbm:::survival_cindex(time, status, fastgbm_lp), 0.65)
   expect_gt(fastgbm:::survival_cindex(time, status, cox_lp), 0.65)
 })
+
+test_that("Cox survival predictions are 1 before the first event and follow the Breslow steps after it", {
+  set.seed(3)
+  x <- cbind(a = rnorm(120), b = rnorm(120))
+  time <- 1 + rexp(120); status <- rbinom(120, 1, 0.7)
+  fit <- fastgbm(x, time, status, ntrees = 5, verbose = FALSE)
+  t1 <- fit$baseline$times[1]
+  at <- c(0, t1 / 2, t1, 1e6)
+  s <- predict(fit, x[1:3, ], type = "survival", times = at)
+  expect_equal(s[, 1:2], matrix(1, 3, 2))
+  H <- outer(exp(predict(fit, x[1:3, ], type = "link")), fit$baseline$cumhaz[c(1, length(fit$baseline$cumhaz))])
+  expect_equal(s[, 3:4], exp(-H))
+})
