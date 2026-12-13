@@ -1,3 +1,9 @@
+# fastgbm 0.7.6
+
+* `predict(type = "survival")` for `objective = "cox"` returned the survival probability at the first
+  event time for every earlier time, so the curve did not start at 1. It is now 1 before the first
+  event. Predictions from the first event time on are unchanged.
+
 # fastgbm 0.7.5
 
 * With the formula interface, `validation` can be a data frame with the same columns as `data`, or
