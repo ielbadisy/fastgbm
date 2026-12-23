@@ -1,4 +1,4 @@
-# fastgbm
+# fastgbm <img src="man/figures/logo.png" align="right" height="139" alt="fastgbm hex logo: a fig branch with fruit" />
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/ielbadisy/fastgbm/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ielbadisy/fastgbm/actions/workflows/R-CMD-check.yaml)
